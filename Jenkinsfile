@@ -1,9 +1,10 @@
+
 pipeline {
     agent any
 
     tools {
         jdk 'JDK 25'
-        maven 'Maven'
+        maven 'Maven-3.10'
     }
 
     stages {
@@ -20,7 +21,6 @@ pipeline {
                 bat 'mvn validate'
             }
         }
-        
 
         stage('Compilation & Automated Testing') {
             steps {
@@ -29,7 +29,8 @@ pipeline {
             }
             post {
                 always {
-                   junit testResults: '**/target/surefire-reports/*.xml', allowEmptyResults: true
+                    junit testResults: '**/target/surefire-reports/*.xml',
+                          allowEmptyResults: true
                 }
             }
         }
